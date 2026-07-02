@@ -1,385 +1,129 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Para Você ❤️</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-scroll-behavior:smooth;
-}
-
-body{
-
-background:#070b16;
-overflow-x:hidden;
-color:white;
-
-}
-
-canvas{
-
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-z-index:-1;
-
-}
-
-section{
-
-min-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:30px;
-
-}
-
-.container{
-
-width:100%;
-max-width:900px;
-
-}
-
-.card{
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(15px);
-
-border:1px solid rgba(255,255,255,.15);
-
-border-radius:25px;
-
-padding:35px;
-
-box-shadow:0 0 35px rgba(0,0,0,.35);
-
-animation:fadeUp 1.2s ease;
-
-}
-
-h1{
-
-font-size:3rem;
-text-align:center;
-margin-bottom:20px;
-
-}
-
-#typing{
-
-font-size:1.2rem;
-text-align:center;
-line-height:1.8;
-
-min-height:120px;
-
-}
-
-button{
-
-padding:15px 28px;
-
-border:none;
-
-border-radius:40px;
-
-background:#ff4d8d;
-
-color:white;
-
-font-size:17px;
-
-cursor:pointer;
-
-transition:.35s;
-
-margin-top:20px;
-
-}
-
-button:hover{
-
-transform:translateY(-5px);
-
-box-shadow:0 0 25px #ff4d8d;
-
-}
-
-.center{
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-}
-
-@keyframes fadeUp{
-
-from{
-
-opacity:0;
-
-transform:translateY(60px);
-
-}
-
-to{
-
-opacity:1;
-
-transform:translateY(0);
-
-}
-
-}
-
-@media(max-width:700px){
-
-h1{
-
-font-size:2rem;
-
-}
-
-#typing{
-
-font-size:1rem;
-
-}
-
-.card{
-
-padding:25px;
-
-}
-
-button{
-
-width:100%;
-
-}
-
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>isso aqui é pra você</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f0f14;
+      color: #fff;
+      height: 320vh;
+    }
+
+    .center {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 85%;
+      text-align: center;
+      font-size: 20px;
+      line-height: 1.6;
+      transition: opacity 0.4s ease;
+      white-space: pre-line;
+    }
+
+    .top {
+      position: fixed;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.5;
+    }
+
+    .bottom {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.4;
+    }
+  </style>
 </head>
 
 <body>
 
-<canvas id="particles"></canvas>
+  <div class="top">isso foi feito no tédio… sério</div>
 
-<section>
+  <div class="center" id="text">
+    carregando…
+  </div>
 
-<div class="container">
+  <div class="bottom">vai descendo devagar</div>
 
-<div class="card">
+  <script>
+    const text = document.getElementById("text");
 
-<h1>Oi ❤️</h1>
+    const messages = [
+      "tava entediado agora pouco…",
 
-<p id="typing"></p>
+      "daqueles tédios que você não sabe o que fazer com a vida",
 
-<div class="center">
+      "aí eu pensei: vou fazer alguma coisa pra você",
 
-<button id="btnCarta">
+      "não tem motivo grande não, só vontade mesmo",
 
-Abrir Cartinha 💌
+      "isso aqui não foi planejado direito",
+      "eu fui meio que montando enquanto ia pensando",
 
-</button>
+      "provavelmente isso parece estranho pra você agora kkk",
 
-</div>
+      "mas segue",
 
-</div>
+      "eu não sou muito bom com palavras bonitas, então tô indo no meu jeito mesmo",
 
-</div>
+      "tipo… você aparece na minha cabeça em momentos aleatórios",
+      "não de um jeito exagerado, só… acontece",
 
-</section>
+      "aí eu fiz isso aqui enquanto tava sem nada pra fazer",
 
-<script>
-/* ============================================
-   EFEITO MÁQUINA DE ESCREVER
-============================================ */
+      "não tem segredo, não tem mistério",
 
-const texto =
-"Esse é um lugar especial. Fiz cada detalhe com carinho para tornar este momento um pouco mais bonito. ❤️";
+      "só eu tentando te mandar algo diferente do normal",
 
-const typing = document.getElementById("typing");
+      "se você chegou até aqui, você já perdeu tempo suficiente pra eu considerar isso um sucesso",
 
-let indice = 0;
+      "ou talvez você só esteja curiosa mesmo",
 
-function maquinaDeEscrever(){
+      "enfim… acho que era isso",
 
-    if(indice < texto.length){
+      "agora vem a parte estranha",
 
-        typing.innerHTML += texto.charAt(indice);
+      "isso aqui não era pra ser tão profundo assim, mas acabou ficando",
 
-        indice++;
+      "e eu tô escrevendo isso em tempo real enquanto você lê",
 
-        setTimeout(maquinaDeEscrever,45);
+      "tipo… agora mesmo",
 
-    }
+      "sim, eu sei que isso é só um site",
 
-}
+      "mas por alguns segundos finge que não é",
 
-maquinaDeEscrever();
+      "porque eu tô te vendo continuar rolando isso até o final",
 
+      "e isso já diz alguma coisa",
 
-/* ============================================
-   FUNDO COM PARTÍCULAS
-============================================ */
+      "ok, agora sim acabou",
 
-const canvas = document.getElementById("particles");
+      "ou não… depende se você fechar a página ou não"
+    ];
 
-const ctx = canvas.getContext("2d");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
 
-let largura;
+      const progress = scrollTop / maxScroll;
+      const index = Math.floor(progress * (messages.length - 1));
 
-let altura;
-
-let particulas = [];
-
-function ajustarTela(){
-
-    largura = canvas.width = window.innerWidth;
-
-    altura = canvas.height = window.innerHeight;
-
-}
-
-window.addEventListener("resize",ajustarTela);
-
-ajustarTela();
-
-class Particula{
-
-    constructor(){
-
-        this.reset();
-
-    }
-
-    reset(){
-
-        this.x = Math.random()*largura;
-
-        this.y = Math.random()*altura;
-
-        this.raio = Math.random()*2+1;
-
-        this.velX = (Math.random()-0.5)*0.4;
-
-        this.velY = (Math.random()-0.5)*0.4;
-
-        this.opacidade = Math.random();
-
-    }
-
-    atualizar(){
-
-        this.x += this.velX;
-
-        this.y += this.velY;
-
-        if(this.x<0 || this.x>largura || this.y<0 || this.y>altura){
-
-            this.reset();
-
-        }
-
-    }
-
-    desenhar(){
-
-        ctx.beginPath();
-
-        ctx.arc(this.x,this.y,this.raio,0,Math.PI*2);
-
-        ctx.fillStyle = "rgba(255,255,255,"+this.opacidade+")";
-
-        ctx.fill();
-
-    }
-
-}
-
-for(let i=0;i<120;i++){
-
-    particulas.push(new Particula());
-
-}
-
-function conectar(){
-
-    for(let a=0;a<particulas.length;a++){
-
-        for(let b=a+1;b<particulas.length;b++){
-
-            let dx = particulas[a].x-particulas[b].x;
-
-            let dy = particulas[a].y-particulas[b].y;
-
-            let distancia = Math.sqrt(dx*dx+dy*dy);
-
-            if(distancia<120){
-
-                ctx.beginPath();
-
-                ctx.strokeStyle="rgba(255,255,255,"+(0.15-(distancia/900))+")";
-
-                ctx.lineWidth=1;
-
-                ctx.moveTo(particulas[a].x,particulas[a].y);
-
-                ctx.lineTo(particulas[b].x,particulas[b].y);
-
-                ctx.stroke();
-
-            }
-
-        }
-
-    }
-
-}
-
-function animar(){
-
-    ctx.clearRect(0,0,largura,altura);
-
-    particulas.forEach(p=>{
-
-        p.atualizar();
-
-        p.desenhar();
-
+      text.innerText = messages[index];
     });
+  </script>
 
-    conectar();
-
-    requestAnimationFrame(animar);
-
-}
-
-animar();
+</body>
+</html>
